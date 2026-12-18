@@ -1,0 +1,19 @@
+# Секреты и состояние Terraform: в репозиторий НЕ попадают
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+*.auto.tfvars
+crash.log
+key.json
+*key*.json
+*.pem
+id_*
+!id_*.pub
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
