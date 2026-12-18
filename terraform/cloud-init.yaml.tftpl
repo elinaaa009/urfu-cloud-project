@@ -1,0 +1,35 @@
+#cloud-config
+disable_root: true
+ssh_pwauth: false
+allow_public_ssh_keys: false
+
+users:
+  - name: vmadmin
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: 'ALL=(ALL) NOPASSWD:ALL'
+    ssh_authorized_keys:
+      - ${jsonencode(ssh_public_key)}
+
+package_update: true
+packages:
+  - nginx
+  - git
+  - rsync
+  - python3-venv
+  - curl
+
+# Конфигурация приложения. Здесь НЕТ секретов: доступ к YDB идёт через сервисный аккаунт ВМ.
+write_files:
+  - path: /opt/crud-app/.env
+    permissions: '0644'
+    content: |
+      STORAGE_BACKEND=ydb
+      PORT=8080
+      YDB_ENDPOINT=${ydb_endpoint}
+      YDB_DATABASE=${ydb_database}
+      YDB_AUTH=metadata
+
+runcmd:
+  - [git, clone, --depth, "1", --branch, "${repo_ref}", "${repo_url}", /opt/crud-src]
+  - [bash, /opt/crud-src/app/deploy/install.sh]

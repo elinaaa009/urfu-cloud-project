@@ -1,0 +1,14 @@
+[Unit]
+Description=CRUD app (Flask + gunicorn)
+After=network.target
+
+[Service]
+User=vmadmin
+WorkingDirectory=/opt/crud-app
+EnvironmentFile=/opt/crud-app/.env
+ExecStart=/opt/crud-app/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8080 wsgi:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
