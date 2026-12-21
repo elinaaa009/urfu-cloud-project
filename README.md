@@ -169,3 +169,56 @@ CPU ВМ. Открыть: https://monium.yandex.cloud, выбрать проек
 | Приложение не пишет в YDB | у ВМ должен быть сервисный аккаунт с ролью ydb.editor, проверить `YDB_DATABASE` |
 | ALB показывает Unhealthy | `curl localhost/health` на ВМ, правила `urfu-vm-sg` для порта 80 |
 | Бакет через ALB отдаёт 403 или 404 | поставить `static_via_alb = false`, использовать сайт из бакета |
+
+
+## Этап 2. Frontend и Object Storage (Эдуард)
+
+### Структура frontend
+
+| Файл | Назначение |
+|---|---|
+| `frontend/index.html` | HTML-структура интерфейса |
+| `frontend/css/style.css` | Оформление страницы |
+| `frontend/js/app.js` | Работа интерфейса и CRUD-запросы к API |
+| `frontend/js/config.js` | Настройка адреса API |
+| `frontend/img/logo.svg` | Логотип приложения |
+
+### Развёртывание
+
+Статические файлы размещаются в Yandex Object Storage
+с помощью Terraform (`terraform/storage.tf`).
+
+```bash
+cd terraform
+terraform init
+terraform validate
+terraform apply -target=yandex_storage_object.static
+terraform output static_site_url
+```
+
+Terraform создаёт сервисный аккаунт, статический ключ,
+назначает права доступа, создаёт бакет и загружает файлы
+с соответствующими MIME-типами.
+
+### Результаты проверки
+
+- Все четыре операции CRUD проверены локально.
+- Бакет `urfu-static-eduard` успешно создан.
+- Все пять статических файлов загружены.
+- Проверены MIME-типы CSS, JavaScript и SVG.
+- Облачный frontend работает с локальным backend в Chrome.
+- Все шесть проверенных сетевых запросов вернули HTTP 200.
+- Анонимный просмотр списка объектов возвращает HTTP 403 AccessDenied.
+
+### Безопасность
+
+Публичное чтение объектов необходимо для отображения сайта.
+Анонимное получение списка объектов запрещено.
+В бакете размещаются только публичные статические файлы,
+без паролей, токенов и приватных ключей.
+
+### Скриншоты
+
+- [Сетевые запросы](docs/screenshots/eduard-network.png)
+- [Содержимое бакета](docs/screenshots/eduard-bucket.png)
+- [Локальный интерфейс](docs/screenshots/eduard-local-frontend.png)
