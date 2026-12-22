@@ -62,6 +62,7 @@ resource "yandex_alb_http_router" "main" {
 resource "yandex_alb_virtual_host" "main" {
   name           = "${var.prefix}-vhost"
   http_router_id = yandex_alb_http_router.main.id
+  authority      = ["*"]
 
   route {
     name = "api"
@@ -116,10 +117,6 @@ resource "yandex_alb_load_balancer" "main" {
     location {
       zone_id   = var.zone
       subnet_id = yandex_vpc_subnet.a.id
-    }
-    location {
-      zone_id   = var.zone_b
-      subnet_id = yandex_vpc_subnet.b.id
     }
   }
 
