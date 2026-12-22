@@ -93,7 +93,26 @@ resource "yandex_alb_virtual_host" "main" {
     }
   }
 
-  # Маршрут по умолчанию: страница и статика из бакета (ставится последним).
+  # Главная страница: бакет не подставляет index.html для пути "/", поэтому подставляем сами.
+  dynamic "route" {
+    for_each = var.static_via_alb ? [1] : []
+    content {
+      name = "index"
+      http_route {
+        http_match {
+          path {
+            exact = "/"
+          }
+        }
+        http_route_action {
+          backend_group_id = yandex_alb_backend_group.static.id
+          prefix_rewrite   = "/index.html"
+        }
+      }
+    }
+  }
+
+  # Всё остальное (css, js, картинки) из бакета. Ставится последним.
   dynamic "route" {
     for_each = var.static_via_alb ? [1] : []
     content {
@@ -116,10 +135,6 @@ resource "yandex_alb_load_balancer" "main" {
     location {
       zone_id   = var.zone
       subnet_id = yandex_vpc_subnet.a.id
-    }
-    location {
-      zone_id   = var.zone_b
-      subnet_id = yandex_vpc_subnet.b.id
     }
   }
 

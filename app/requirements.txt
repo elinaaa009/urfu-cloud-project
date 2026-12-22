@@ -3,3 +3,4 @@ gunicorn==23.0.0
 ydb==3.38.1
 python-dotenv==1.0.1
 pytest==8.3.4
+requests==2.34.2
