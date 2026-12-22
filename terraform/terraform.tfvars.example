@@ -1,7 +1,9 @@
 # Скопируйте в terraform.tfvars (этот файл в .gitignore) и заполните.
-folder_id           = "b1gxxxxxxxxxxxxxxxxx"            # yc config get folder-id
-bucket_suffix       = "team42"                           # уникальная часть имени бакета
-ssh_public_key_path = "~/.ssh/urfu_ed25519.pub"          # публичный ключ, не приватный
-admin_cidr          = "203.0.113.10/32"                  # ваш внешний IP: curl -4 ifconfig.me
-repo_url            = "https://github.com/<аккаунт>/urfu-cloud-project.git"
+folder_id           = "b1gcicf0tqtvs7fgpft4"            # yc config get folder-id
+bucket_suffix       = "elina"                           # уникальная часть имени бакета
+ssh_public_key_path = "C:/Users/Honor/.ssh/urfu_ed25519.pub"          # публичный ключ, не приватный
+admin_cidr          = "83.149.37.231/32"                  # ваш внешний IP: curl -4 ifconfig.me
+repo_url            = "https://github.com/elinaaa009/urfu-cloud-project.git"
 repo_ref            = "main"
+zone_b = "ru-central1-d"
+static_via_alb = false
