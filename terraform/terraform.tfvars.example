@@ -6,4 +6,4 @@ admin_cidr          = "203.0.113.10/32"                  # ваш внешний
 repo_url            = "https://github.com/<аккаунт>/urfu-cloud-project.git"
 repo_ref            = "main"
 zone_b = "ru-central1-d"
-static_via_alb = false
+static_via_alb = true
