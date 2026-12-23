@@ -56,8 +56,3 @@ resource "yandex_compute_instance" "app" {
   # Права на YDB должны быть выданы раньше, чем приложение создаст таблицу при старте.
   depends_on = [yandex_resourcemanager_folder_iam_member.app_ydb_editor]
 }
-
-
-  # Права на YDB должны быть выданы раньше, чем приложение создаст таблицу при старте.
-  depends_on = [yandex_resourcemanager_folder_iam_member.app_ydb_editor]
-}
