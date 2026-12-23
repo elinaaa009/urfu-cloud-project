@@ -12,7 +12,7 @@ variable "zone" {
 variable "zone_b" {
   type        = string
   description = "Вторая зона: для подсети и размещения балансировщика."
-  default     = "ru-central1-b"
+  default     = "ru-central1-d"
 }
 
 variable "prefix" {
